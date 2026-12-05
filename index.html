@@ -143,6 +143,105 @@
       .privacy-inner{grid-template-columns:1fr;gap:15px}.footer-inner{align-items:flex-start;flex-direction:column}.footer-links{flex-wrap:wrap}
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+    /* Modern construction-led visual system and full-screen time-lapse hero */
+    :root{--paper:#f2f2ed;--paper-light:#fff;--ink:#171c19;--muted:#68716b;--line:#d5d9d2;--orange:#c5f36b;--green:#25342d;--max:1360px}
+    body{background:var(--paper);color:var(--ink);font-family:Inter,Arial,Helvetica,sans-serif}
+    .topline{display:none}
+    .site-header{position:absolute;inset:0 0 auto;z-index:20;background:transparent;border-bottom:1px solid rgba(255,255,255,.25);color:#fff}
+    .nav{min-height:88px}
+    .brand-symbol{background:var(--orange);color:var(--ink);font-family:Arial,sans-serif;font-weight:900}
+    .brand-name{color:#fff;letter-spacing:.16em}
+    .brand-name small{letter-spacing:.34em}
+    .nav-links{color:#fff}
+    .nav-links a{opacity:.88;transition:opacity .2s}
+    .nav-links a:hover{opacity:1}
+    .nav-cta{border-color:rgba(255,255,255,.7);color:#fff;transition:background .2s,color .2s}
+    .nav-cta:hover{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+    .nav-cta span{color:var(--orange)}
+    .menu-toggle{border-color:rgba(255,255,255,.7);color:#fff}
+    .hero-video{position:relative;isolation:isolate;display:flex;align-items:stretch;min-height: min(900px,100svh);height:100svh;max-height:1100px;padding:0;background:#18211d;color:#fff;overflow:hidden}
+    .hero-video-media,.hero-shade{position:absolute;inset:0;width:100%;height:100%}
+    .hero-video-media{z-index:-2;object-fit:cover;object-position:center 48%;filter:saturate(.72) contrast(1.08)}
+    .hero-shade{z-index:-1;background:linear-gradient(90deg,rgba(8,14,11,.78) 0%,rgba(8,14,11,.45) 54%,rgba(8,14,11,.2) 100%),linear-gradient(0deg,rgba(8,14,11,.78) 0%,transparent 54%,rgba(8,14,11,.34) 100%)}
+    .hero-content{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding-top:145px;padding-bottom:34px;min-height:100%}
+    .hero-meta{position:absolute;top:119px;left:0;right:0;border:0;padding:0;color:rgba(255,255,255,.75);font-size:.65rem;letter-spacing:.16em}
+    .hero-live{display:flex;align-items:center;gap:9px}
+    .hero-live i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 5px rgba(197,243,107,.16)}
+    .hero-main{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:8%;align-items:end;padding:0 0 74px}
+    .hero-title{max-width:980px}
+    .hero-title .overline{color:#fff;margin-bottom:24px;font-size:.72rem;letter-spacing:.18em}
+    .hero-title .overline:before{background:var(--orange);height:2px}
+    .hero-title h1{max-width:100%;font-size:clamp(4.2rem,10.6vw,9.6rem);line-height:.86;letter-spacing:-.095em;font-weight:850}
+    .hero-title h1 .line-two{display:block;padding:0;color:var(--orange)}
+    .hero-aside{border-left:1px solid rgba(255,255,255,.48);padding:0 0 0 23px;margin:0 0 6px}
+    .hero-aside .aside-index{font-family:Arial,sans-serif;font-size:.67rem;font-weight:700;letter-spacing:.16em;color:var(--orange);margin-bottom:18px}
+    .hero-aside p{font-size:.9rem;line-height:1.8;color:rgba(255,255,255,.86);margin:0}
+    .hero-actions{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-top:36px}
+    .hero-primary,.hero-secondary{display:inline-flex;align-items:center;gap:30px;min-height:54px;text-decoration:none;font-size:.8rem;font-weight:750;letter-spacing:.02em}
+    .hero-primary{padding:0 19px;background:var(--orange);color:var(--ink);transition:transform .2s,background .2s}
+    .hero-primary:hover{transform:translateY(-3px);background:#d7ff8b}
+    .hero-primary span{font-size:1.15rem}
+    .hero-secondary{color:#fff;border-bottom:1px solid rgba(255,255,255,.55);min-height:42px}
+    .hero-secondary span{color:var(--orange);font-size:1.1rem}
+    .hero-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:17px;border-top:1px solid rgba(255,255,255,.35);font-size:.62rem;letter-spacing:.15em;color:rgba(255,255,255,.75)}
+    .hero-foot a{text-decoration:none}
+    .hero-foot b{margin-left:12px;color:var(--orange);font-size:1rem}
+    .hero-band{background:var(--green);grid-template-columns:1.1fr .9fr;color:#fff}
+    .band-statement{border-color:rgba(255,255,255,.2)}
+    .band-label{color:var(--orange)}
+    .band-statement p{font-family:Arial,sans-serif;font-weight:650;letter-spacing:-.045em}
+    .band-side p{color:rgba(255,255,255,.76)}
+    .band-coordinate{border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.65)}
+    .section{padding:112px 0}
+    .section-number{color:#658c28;font-weight:750}
+    h2{letter-spacing:-.085em}
+    .about-copy p:first-child{font-family:Arial,sans-serif;font-weight:650;letter-spacing:-.045em}
+    .principle{border-color:var(--line)}
+    .principle-num{color:#658c28}
+    .services{background:#fff;border-color:var(--line)}
+    .service-list{border-color:var(--ink)}
+    .service{border-color:var(--line)}
+    .service-no,.service-mark{color:#658c28}
+    .process{background:#171e1a}
+    .process .section-number,.process-step span{color:var(--orange)}
+    .contact{background:var(--paper)}
+    .submit{background:#171e1a;color:#fff;transition:background .2s,color .2s}
+    .submit:hover{background:var(--orange);color:var(--ink)}
+    .privacy{background:#e5e8e1}
+    .site-footer{background:#111713}
+    @media(max-width:900px){
+      .hero-main{grid-template-columns:minmax(0,1fr) 220px;gap:5%;padding:0 0 65px}
+      .hero-meta{top:112px}
+      .hero-title h1{font-size:clamp(4.2rem,10vw,7.2rem)}
+    }
+    @media(max-width:680px){
+      .site-header .nav{min-height:74px}
+      .nav-links{background:rgba(17,23,19,.97);border-color:rgba(255,255,255,.2);color:#fff;top:73px}
+      .hero-video{height:auto;min-height:780px;min-height:100svh;max-height:none}
+      .hero-content{padding-top:132px;padding-bottom:22px}
+      .hero-meta{top:98px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.55rem}
+      .hero-meta span:last-child{display:none}
+      .hero-main{grid-template-columns:1fr;gap:32px;padding:0 0 48px}
+      .hero-title .overline{font-size:.62rem;margin-bottom:20px}
+      .hero-title h1{font-size:clamp(3.7rem,15vw,6.3rem);line-height:.88}
+      .hero-actions{gap:18px;margin-top:28px}
+      .hero-primary{min-height:50px;gap:20px}
+      .hero-secondary{font-size:.72rem;gap:16px}
+      .hero-aside{max-width:350px;margin-left:auto;padding-left:17px}
+      .hero-aside .aside-index{margin-bottom:9px}
+      .hero-aside p{font-size:.82rem}
+      .hero-foot{font-size:.53rem;letter-spacing:.1em}
+      .hero-foot a{white-space:nowrap}
+      .section{padding:72px 0}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .hero-video-media{display:none}
+      .hero-video{background:#18211d}
+      html{scroll-behavior:auto}
+      *,*::before,*::after{transition:none!important;animation:none!important}
+    }
+
   </style>
 </head>
 <body>
@@ -163,30 +262,38 @@
     </div>
   </header>
   <main>
-    <section class="hero" id="home">
-      <div class="wrap">
-        <div class="hero-meta"><span>URBAN GREEN PROJECT</span><span>Construction · Project enquiries</span><span>South Africa</span></div>
+    <section class="hero hero-video" id="home">
+      <video class="hero-video-media" id="heroVideo" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+        <source src="https://videos.pexels.com/video-files/8064301/8064301-hd_1920_1080_30fps.mp4" type="video/mp4">
+      </video>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="wrap hero-content">
+        <div class="hero-meta"><span>URBAN GREEN PROJECT</span><span>CONSTRUCTION · SOUTH AFRICA</span><span class="hero-live"><i></i> BUILT AROUND YOUR VISION</span></div>
         <div class="hero-main">
-          <div>
-            <p class="overline">A considered start to your next build</p>
-            <h1>MAKE <span class="line-two">ROOM</span><span class="line-three">for better.</span></h1>
+          <div class="hero-title">
+            <p class="overline">Thoughtful spaces. Built with purpose.</p>
+            <h1>WE BUILD<span class="line-two">WHAT'S NEXT.</span></h1>
+            <div class="hero-actions">
+              <a class="hero-primary" href="#contact">Start your project <span aria-hidden="true">↗</span></a>
+              <a class="hero-secondary" href="#services">Explore what we do <span aria-hidden="true">↓</span></a>
+            </div>
           </div>
           <aside class="hero-aside">
-            <div class="aside-index">01—</div>
-            <p>Every project has its own brief, constraints and ambitions. Start by telling us what you have in mind.</p>
-            <a class="text-link" href="#contact">Talk through your project <span aria-hidden="true">↘</span></a>
+            <span class="aside-index">01 / 01</span>
+            <p>From the first conversation to the details that shape a space, every good build starts with a clear vision.</p>
           </aside>
         </div>
+        <div class="hero-foot"><span>ILLUSTRATIVE CONSTRUCTION TIME-LAPSE</span><a href="#about">SCROLL TO EXPLORE <b aria-hidden="true">↓</b></a></div>
       </div>
-      <div class="hero-band">
-        <div class="band-statement">
-          <span class="band-label">The starting point</span>
-          <p>Good spaces begin with listening, clear decisions and a plan that fits the brief.</p>
-        </div>
-        <div class="band-side">
-          <p>Use this space to introduce your project. Share the purpose, the site and what a successful result would look like. From there, the conversation can become more specific.</p>
-          <div class="band-coordinate"><span>Brief / Site / Scope</span><span>UGP — 001</span></div>
-        </div>
+    </section>
+    <section class="hero-band">
+      <div class="band-statement">
+        <span class="band-label">A better way to begin</span>
+        <p>Good projects start with a clear brief, considered decisions and a shared understanding of what matters.</p>
+      </div>
+      <div class="band-side">
+        <p>Tell us about the space you want to create, improve or bring to life. We can start with the purpose, the location and the scope.</p>
+        <div class="band-coordinate"><span>VISION / DETAIL / DELIVERY</span><span>UGP — 001</span></div>
       </div>
     </section>
     <section class="section" id="about">
