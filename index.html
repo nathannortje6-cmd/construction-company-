@@ -155,6 +155,34 @@
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
+    /* Past project gallery */
+    .projects-section{background:#e8ebe4}
+    .projects-intro{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:46px}
+    .projects-intro p{max-width:390px;margin:0;color:var(--muted);font-size:.9rem;line-height:1.8}
+    .project-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+    .project-card{min-width:0;background:#fff;border:1px solid #d7ddd4;box-shadow:0 14px 40px rgba(23,28,25,.06)}
+    .project-card:first-child{grid-column:1/-1;display:grid;grid-template-columns:1.1fr .9fr}
+    .project-visual{position:relative;min-width:0;background:#202923;overflow:hidden;aspect-ratio:16/10}
+    .project-card:first-child .project-visual{aspect-ratio:auto;min-height:360px}
+    .project-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease}
+    .project-slide.is-active{opacity:1}
+    .project-stage{position:absolute;left:16px;top:16px;z-index:2;padding:7px 10px;background:var(--orange);color:#171c19;font-size:.63rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    .project-count{position:absolute;right:16px;top:16px;z-index:2;padding:7px 10px;background:rgba(17,23,19,.72);color:#fff;font-size:.68rem;letter-spacing:.08em}
+    .project-info{padding:25px 27px 24px;display:flex;flex-direction:column;justify-content:space-between;min-height:160px}
+    .project-info small{font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:#658c28;font-weight:800}
+    .project-info h3{font-size:clamp(1.45rem,2.6vw,2.3rem);letter-spacing:-.06em;margin:9px 0 7px}
+    .project-info p{margin:0;color:var(--muted);font-size:.82rem;line-height:1.7}
+    .project-controls{display:flex;align-items:center;gap:8px;margin-top:22px}
+    .project-control{width:38px;height:38px;border:1px solid #cbd1c8;background:transparent;color:var(--ink);cursor:pointer;font-size:1.1rem}
+    .project-control:hover{background:var(--ink);color:#fff}
+    .project-dots{display:flex;gap:5px;margin-left:8px}
+    .project-dot{width:6px;height:6px;border:0;border-radius:50%;padding:0;background:#c4cbc1;cursor:pointer}
+    .project-dot.is-active{width:20px;border-radius:5px;background:#658c28}
+    .project-hint{margin-top:25px;color:#68716b;font-size:.7rem;letter-spacing:.08em}
+    @media(max-width:760px){.projects-intro{display:block}.projects-intro p{margin-top:20px}.project-gallery{grid-template-columns:1fr}.project-card:first-child{grid-column:auto;display:block}.project-card:first-child .project-visual{min-height:0;aspect-ratio:16/10}.project-info{padding:20px}.project-card:first-child .project-info{min-height:175px}}
+    @media(prefers-reduced-motion:reduce){.project-slide{transition:none}}
+
+
     /* Modern construction-led visual system and full-screen time-lapse hero */
     :root{--paper:#f2f2ed;--paper-light:#fff;--ink:#171c19;--muted:#68716b;--line:#d5d9d2;--orange:#c5f36b;--green:#25342d;--max:1360px}
     body{background:var(--paper);color:var(--ink);font-family:Inter,Arial,Helvetica,sans-serif}
@@ -263,7 +291,7 @@
       </a>
       <div class="nav-right">
         <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-          <a href="#about">Studio approach</a><a href="#services">What we discuss</a><a href="#process">Process</a><a href="#contact">Enquiries</a>
+          <a href="#about">Studio approach</a><a href="#services">What we discuss</a><a href="#projects">Past projects</a><a href="#process">Process</a><a href="#contact">Enquiries</a>
         </nav>
         <a class="nav-cta" href="#contact">Start a conversation <span aria-hidden="true">↗</span></a>
         <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">Menu</button>
@@ -340,6 +368,56 @@
         </div>
       </div>
     </section>
+
+    <section class="section projects-section" id="projects">
+      <div class="wrap">
+        <div class="projects-intro">
+          <div><span class="section-number">03 / Selected work</span><h2>Work in<br><em>progress.</em></h2></div>
+          <p>A look at projects through the stages of construction — from the starting point, through the work, to the latest progress and completed stages shown here.</p>
+        </div>
+        <div class="project-gallery">
+          <article class="project-card" data-project-gallery>
+            <div class="project-visual">
+              <img class="project-slide is-active" src="./prjocet%201%20.jpeg" alt="Project 1 photograph" loading="lazy">
+              <img class="project-slide" src="./project%201.1.jpeg" alt="Project 1 photograph" loading="lazy">
+              <span class="project-stage">Project photographs</span><span class="project-count" aria-live="polite">01 / 02</span>
+            </div>
+            <div class="project-info"><div><small>01 / Project showcase</small><h3>Project 01</h3><p>A selection of photographs from this project.</p></div><div class="project-controls"><button class="project-control" type="button" data-prev aria-label="Previous Project 1 photo">←</button><button class="project-control" type="button" data-next aria-label="Next Project 1 photo">→</button><div class="project-dots" aria-label="Project 1 photo selection"></div></div></div>
+          </article>
+          <article class="project-card" data-project-gallery>
+            <div class="project-visual">
+              <img class="project-slide is-active" src="./project%202.1%20durng.jpeg" alt="Project 2 construction in progress" loading="lazy">
+              <img class="project-slide" src="./project%202.2%20curent.jpeg" alt="Project 2 current progress" loading="lazy">
+              <img class="project-slide" src="./project%202.3%20curent.jpeg" alt="Project 2 current progress" loading="lazy">
+              <span class="project-stage">During / Current progress</span><span class="project-count" aria-live="polite">01 / 03</span>
+            </div>
+            <div class="project-info"><div><small>02 / Project showcase</small><h3>Project 02</h3><p>Construction progress photographs.</p></div><div class="project-controls"><button class="project-control" type="button" data-prev aria-label="Previous Project 2 photo">←</button><button class="project-control" type="button" data-next aria-label="Next Project 2 photo">→</button><div class="project-dots" aria-label="Project 2 photo selection"></div></div></div>
+          </article>
+          <article class="project-card" data-project-gallery>
+            <div class="project-visual">
+              <img class="project-slide is-active" src="./prjoject%203.1%20before.jpeg" alt="Project 3 before construction" loading="lazy">
+              <img class="project-slide" src="./project%203.2%20before.jpeg" alt="Project 3 before construction" loading="lazy">
+              <img class="project-slide" src="./project%203.3%20before.jpeg" alt="Project 3 before construction" loading="lazy">
+              <img class="project-slide" src="./project%203.4%20before.jpeg" alt="Project 3 before construction" loading="lazy">
+              <img class="project-slide" src="./project%203.5%20beofre.jpeg" alt="Project 3 before construction" loading="lazy">
+              <img class="project-slide" src="./project%203.6%20during.jpeg" alt="Project 3 during construction" loading="lazy">
+              <img class="project-slide" src="./project%203.7%20during.jpeg" alt="Project 3 during construction" loading="lazy">
+              <img class="project-slide" src="./project%203.8%20during.jpeg" alt="Project 3 during construction" loading="lazy">
+              <img class="project-slide" src="./project%203.9%20during.jpeg" alt="Project 3 during construction" loading="lazy">
+              <img class="project-slide" src="./project%203.10%20end.jpeg" alt="Project 3 latest construction stage" loading="lazy">
+              <img class="project-slide" src="./project%203.11%20end.jpeg" alt="Project 3 latest construction stage" loading="lazy">
+              <img class="project-slide" src="./project%203.12%20end.jpeg" alt="Project 3 latest construction stage" loading="lazy">
+              <img class="project-slide" src="./project%203.13%20end.jpeg" alt="Project 3 latest construction stage" loading="lazy">
+              <img class="project-slide" src="./project%203.14%20end.jpeg" alt="Project 3 latest construction stage" loading="lazy">
+              <span class="project-stage">Before / During / Latest stage</span><span class="project-count" aria-live="polite">01 / 14</span>
+            </div>
+            <div class="project-info"><div><small>03 / Project showcase</small><h3>Project 03</h3><p>Follow the project from its original condition through construction to the latest stage shown.</p></div><div class="project-controls"><button class="project-control" type="button" data-prev aria-label="Previous Project 3 photo">←</button><button class="project-control" type="button" data-next aria-label="Next Project 3 photo">→</button><div class="project-dots" aria-label="Project 3 photo selection"></div></div></div>
+          </article>
+        </div>
+        <p class="project-hint">PHOTOS ADVANCE AUTOMATICALLY · USE THE ARROWS TO BROWSE AT YOUR OWN PACE</p>
+      </div>
+    </section>
+
     <section class="section process" id="process">
       <div class="wrap process-grid">
         <div>
@@ -394,7 +472,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <span class="footer-copy">Copyright © 2026 Urban Green Projects (Pty) Ltd - All Rights Reserved.</span>
-      <nav class="footer-links" aria-label="Footer navigation"><a href="#services">Project types</a><a href="#contact">Enquiries</a><a href="#privacy">Privacy notice</a></nav>
+      <nav class="footer-links" aria-label="Footer navigation"><a href="#services">Project types</a><a href="#projects">Past projects</a><a href="#contact">Enquiries</a><a href="#privacy">Privacy notice</a></nav>
     </div>
       <div class="footer-nhbrc" aria-label="NHBRC registration information">
         <img class="footer-nhbrc-logo" src="./nhbrc%20no%20back%20ground1.png" alt="National Home Builders Registration Council (NHBRC) logo">
@@ -402,6 +480,47 @@
       </div>
   </footer>
   <script>
+
+    document.querySelectorAll('[data-project-gallery]').forEach(gallery => {
+      const slides = Array.from(gallery.querySelectorAll('.project-slide'));
+      const count = gallery.querySelector('.project-count');
+      const stage = gallery.querySelector('.project-stage');
+      const dots = gallery.querySelector('.project-dots');
+      let active = 0;
+      let timer;
+      const stageFor = index => {
+        const name = slides[index].getAttribute('src').toLowerCase();
+        if (name.includes('before') || name.includes('beofre')) return 'Before construction';
+        if (name.includes('during') || name.includes('durng')) return 'During construction';
+        if (name.includes('end')) return 'Latest stage';
+        if (name.includes('curent')) return 'Current progress';
+        return 'Project photographs';
+      };
+      slides.forEach((_, index) => {
+        const dot = document.createElement('button');
+        dot.type = 'button'; dot.className = 'project-dot' + (index === 0 ? ' is-active' : '');
+        dot.setAttribute('aria-label', 'Show photo ' + (index + 1));
+        dot.addEventListener('click', () => { show(index); restart(); });
+        dots.appendChild(dot);
+      });
+      const dotButtons = Array.from(dots.children);
+      function show(index) {
+        active = (index + slides.length) % slides.length;
+        slides.forEach((slide, i) => slide.classList.toggle('is-active', i === active));
+        dotButtons.forEach((dot, i) => dot.classList.toggle('is-active', i === active));
+        count.textContent = String(active + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+        stage.textContent = stageFor(active);
+      }
+      function restart() { clearInterval(timer); if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => show(active + 1), 4500); }
+      gallery.querySelector('[data-prev]').addEventListener('click', () => { show(active - 1); restart(); });
+      gallery.querySelector('[data-next]').addEventListener('click', () => { show(active + 1); restart(); });
+      gallery.addEventListener('mouseenter', () => clearInterval(timer));
+      gallery.addEventListener('mouseleave', restart);
+      gallery.addEventListener('focusin', () => clearInterval(timer));
+      gallery.addEventListener('focusout', restart);
+      show(0); restart();
+    });
+
     const heroVideo = document.getElementById('heroVideo');
     heroVideo.addEventListener('ended', () => heroVideo.pause());
     const menuToggle = document.getElementById('menuToggle');
