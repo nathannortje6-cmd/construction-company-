@@ -110,13 +110,13 @@
     .privacy summary{cursor:pointer;font-size:.8rem;font-weight:700}
     .privacy p{max-width:900px;color:#555b52;font-size:.8rem;line-height:1.8;margin:14px 0 0}
     .nhbrc-section{background:#e5e8e1;padding:54px 0;border-top:1px solid var(--line)}
-    .nhbrc-inner{display:grid;grid-template-columns:180px 1fr;gap:38px;align-items:center}
+    .nhbrc-inner{display:block;max-width:1050px}
     .nhbrc-copy .section-number{display:block;margin-bottom:12px}
     .nhbrc-copy h2{font-size:clamp(2rem,4vw,3.4rem);margin:0 0 16px;letter-spacing:-.06em}
     .nhbrc-copy p{max-width:850px;color:#414940;font-size:.92rem;line-height:1.8;margin:0 0 12px}
     .nhbrc-reg{font-size:.82rem;font-weight:800;letter-spacing:.04em;color:var(--ink)}
     .nhbrc-contact{display:inline-block;margin-top:8px;font-weight:800;text-decoration:none}
-    @media(max-width:680px){.nhbrc-inner{grid-template-columns:1fr;gap:20px}}
+    @media(max-width:680px){.nhbrc-inner{display:block}}
     .site-footer{background:var(--ink);color:var(--paper-light);padding:26px 0}
     .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:25px}
     .footer-copy{font-size:.72rem;color:#c9cbc1}
@@ -392,7 +392,6 @@
   </main>
   <section class="nhbrc-section" aria-labelledby="nhbrc-heading">
     <div class="wrap nhbrc-inner">
-      <div class="nhbrc-logo-slot" aria-hidden="true"></div>
       <div class="nhbrc-copy">
         <span class="section-number">NHBRC Registration</span>
         <h2 id="nhbrc-heading">NHBRC Registered</h2>
