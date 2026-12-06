@@ -76,7 +76,7 @@
     .service-no{font-family:Georgia,serif;font-size:1.4rem;color:var(--orange);line-height:1.2}
     .service h3{font-size:clamp(1.25rem,2.3vw,2rem);line-height:1.15;letter-spacing:-.04em;margin:0;font-weight:600}
     .service p{max-width:460px;font-size:.88rem;line-height:1.8;color:var(--muted);margin:2px 0 0}
-    .service-mark{font-size:1.5rem;color:var(--orange);text-align:right}
+    .service-action{grid-column:2 / -1;display:inline-flex;align-items:center;gap:12px;width:max-content;margin-top:8px;padding-bottom:5px;border-bottom:1px solid var(--line);font-size:.76rem;font-weight:750;text-decoration:none;color:var(--ink)}.service-action span{color:#658c28;font-size:1rem}.service-action:hover{border-color:var(--ink);color:#658c28}
     .process{background:var(--ink);color:var(--paper-light)}
     .process .section-number{color:#ed9b7f}
     .process-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:9%}
@@ -147,7 +147,7 @@
       .about-body{margin-left:0;grid-template-columns:1fr;gap:22px}.about-note{max-width:260px}
       .principle{grid-template-columns:35px 1fr;gap:12px}.principle p{grid-column:2}
       .services-intro{display:block;margin-bottom:30px}.services-intro p{margin-top:22px}
-      .service{grid-template-columns:36px 1fr 20px;gap:12px;padding:22px 0}.service p{grid-column:2 / 3}.service-mark{grid-column:3;grid-row:1}
+      .service{grid-template-columns:36px 1fr;gap:12px;padding:22px 0}.service p{grid-column:2}.service-action{grid-column:2}
       .process-grid{grid-template-columns:1fr;gap:35px}.process-intro{margin-top:20px}
       .contact-head{grid-template-columns:1fr;gap:22px;margin-bottom:35px}.contact-layout{grid-template-columns:1fr;gap:25px;padding-top:24px}
       .field-row{grid-template-columns:1fr;gap:22px}.form-bottom{align-items:flex-start;flex-direction:column;gap:15px}
@@ -334,9 +334,9 @@
           <p>These are starting points for an enquiry, not a promise that every type of work is available. Share the details and ask about suitability.</p>
         </div>
         <div class="service-list">
-          <article class="service"><span class="service-no">01</span><h3>Construction<br>and building</h3><p>Describe the site, intended use and scale of the build. The scope can then be discussed against the needs of the project.</p><span class="service-mark" aria-hidden="true">↗</span></article>
-          <article class="service"><span class="service-no">02</span><h3>Renovation<br>and improvement</h3><p>Explain what is changing, what should remain and the result you want the space to achieve.</p><span class="service-mark" aria-hidden="true">↗</span></article>
-          <article class="service"><span class="service-no">03</span><h3>Planning<br>and coordination</h3><p>Talk through priorities, decisions, sequencing and the information needed to assess the work ahead.</p><span class="service-mark" aria-hidden="true">↗</span></article>
+          <article class="service"><span class="service-no">01</span><h3>Construction<br>and building</h3><p>Describe the site, intended use and scale of the build. The scope can then be discussed against the needs of the project.</p><a class="service-action" href="#contact" data-project="Construction or building" aria-label="Enquire about construction and building">Discuss this project <span aria-hidden="true">↗</span></a></article>
+          <article class="service"><span class="service-no">02</span><h3>Renovation<br>and improvement</h3><p>Explain what is changing, what should remain and the result you want the space to achieve.</p><a class="service-action" href="#contact" data-project="Renovation or improvement" aria-label="Enquire about renovation and improvement">Discuss this project <span aria-hidden="true">↗</span></a></article>
+          <article class="service"><span class="service-no">03</span><h3>Planning<br>and coordination</h3><p>Talk through priorities, decisions, sequencing and the information needed to assess the work ahead.</p><a class="service-action" href="#contact" data-project="Planning or coordination" aria-label="Enquire about planning and coordination">Discuss this project <span aria-hidden="true">↗</span></a></article>
         </div>
       </div>
     </section>
@@ -364,7 +364,7 @@
           <aside class="contact-side">
             <span class="section-number">A useful first message</span>
             <p>Include the project location, the kind of work you are considering and any important timing or site details.</p>
-            <p class="small-note">The official company enquiry address has not yet been supplied. The email recipient must be confirmed before this form is ready for public use.</p>
+            <p class="small-note">Call Urban Green Projects directly on <a href="tel:+27810541094">081 054 1094</a>, or use the enquiry form to prepare your project brief.</p>
           </aside>
           <form class="contact-form" id="enquiryForm">
             <div class="field-row">
@@ -418,6 +418,12 @@
       menuToggle.setAttribute('aria-label', 'Open navigation');
       menuToggle.textContent = 'Menu';
     }));
+    document.querySelectorAll('.service-action').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('type').value = link.dataset.project;
+        document.getElementById('message').focus({ preventScroll: true });
+      });
+    });
     document.getElementById('enquiryForm').addEventListener('submit', event => {
       event.preventDefault();
       const form = new FormData(event.currentTarget);
@@ -429,7 +435,17 @@
         'Project type: ' + form.get('type') + '\n\n' +
         'Project details:\n' + form.get('message')
       );
-      document.getElementById('formStatus').textContent = 'Your email application should open. Add the company’s confirmed recipient, review the draft, and send it yourself.';
+      const emailText = decodeURIComponent(body.replace(/\+/g, '%20'));
+      const enquiryFile = new Blob([emailText], { type: 'text/plain;charset=utf-8' });
+      const fileUrl = URL.createObjectURL(enquiryFile);
+      const downloadLink = document.createElement('a');
+      downloadLink.href = fileUrl;
+      downloadLink.download = 'urban-green-project-enquiry.txt';
+      document.body.appendChild(downloadLink);
+      downloadLink.click();
+      downloadLink.remove();
+      URL.revokeObjectURL(fileUrl);
+      document.getElementById('formStatus').textContent = 'Your enquiry has been downloaded as a text file. Your email app will also open so you can address and send it to Urban Green Projects.';
       window.location.href = 'mailto:?subject=' + subject + '&body=' + body;
     });
   </script>
