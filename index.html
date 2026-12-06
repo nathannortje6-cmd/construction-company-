@@ -403,7 +403,20 @@
       .nav-call span:last-child:after{content:"Call";font-size:.68rem}
     }
 
-  </style>
+  
+    /* Refined project enquiry process */
+    .process{padding:100px 0;background:#17221b}
+    .process-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:9%;align-items:start}
+    .process-heading .section-number{display:block;margin:0 0 24px;color:#b5c99a;font-size:.68rem;font-weight:700;letter-spacing:.18em}
+    .process-heading h2{max-width:560px;margin:0;font-size:clamp(2.5rem,5vw,4.4rem);line-height:1.04}
+    .process-intro{max-width:420px;margin:24px 0 0;color:#c9d0c7;font-size:.94rem;line-height:1.85}
+    .process-list{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid rgba(255,255,255,.22)}
+    .process-step{display:grid;grid-template-columns:54px 1fr;gap:20px;align-items:start;padding:27px 0;border-bottom:1px solid rgba(255,255,255,.22)}
+    .process-step .process-index{display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(181,201,154,.6);border-radius:50%;color:#c3d5a7;font-size:.72rem;font-weight:700;letter-spacing:.04em;padding:0}
+    .process-step h3{margin:2px 0 9px;color:#fff;font-size:1.16rem;font-weight:600;letter-spacing:-.015em}
+    .process-step p{max-width:470px;margin:0;color:#c9d0c7;font-size:.88rem;line-height:1.8}
+    @media(max-width:760px){.process{padding:72px 0}.process-grid{grid-template-columns:1fr;gap:36px}.process-heading h2{font-size:clamp(2.5rem,10vw,3.6rem)}.process-intro{margin-top:18px}.process-step{grid-template-columns:44px 1fr;gap:14px;padding:22px 0}}
+    </style>
 </head>
 <body>
   <div class="topline" aria-hidden="true"></div>
@@ -508,15 +521,15 @@
     <div class="project-modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle"><div class="project-modal-panel"><div class="project-modal-head"><h3 id="projectModalTitle">Project photographs</h3><button class="project-modal-close" type="button" aria-label="Close project gallery">×</button></div><div class="project-modal-image-wrap"><img class="project-modal-image" id="projectModalImage" alt=""></div><div class="project-modal-foot"><span id="projectModalCount" aria-live="polite"></span><div class="project-modal-actions"><button type="button" id="projectModalPrev" aria-label="Previous photo">←</button><button type="button" id="projectModalNext" aria-label="Next photo">→</button></div></div></div></div>
     <section class="section process" id="process">
       <div class="wrap process-grid">
-        <div>
-          
-          <h2>Start with<br>the <em>details.</em></h2>
-          
+        <div class="process-heading">
+          <div class="section-number">A SIMPLE STARTING POINT</div>
+          <h2>Good projects<br>start with a <em>conversation.</em></h2>
+          <p class="process-intro">Every project is different. We begin by understanding what you have in mind, then work out the most useful way to move forward.</p>
         </div>
         <div class="process-list">
-          <div class="process-step"><div><h3>Share the brief</h3><p>Tell us what you want to do, where the project is and what you want to achieve.</p></div></div>
-          <div class="process-step"><div><h3>Identify what matters</h3><p>Discuss the scope, timing, site considerations and information still required.</p></div></div>
-          <div class="process-step"><div><h3>Agree on a next step</h3><p>Once the project is understood, decide what further discussion or information is appropriate.</p></div></div>
+          <article class="process-step"><span class="process-index">01</span><div><h3>Tell us about your project</h3><p>Share what you’re planning, where the work will take place and the result you’d like to achieve.</p></div></article>
+          <article class="process-step"><span class="process-index">02</span><div><h3>Talk through the details</h3><p>Explore the proposed work, timing, site conditions and any information needed to understand the project.</p></div></article>
+          <article class="process-step"><span class="process-index">03</span><div><h3>Plan the way forward</h3><p>With a clearer picture of the project, agree on the appropriate next step and any further information required.</p></div></article>
         </div>
       </div>
     </section>
