@@ -236,7 +236,6 @@
       .section{padding:72px 0}
     }
     @media(prefers-reduced-motion:reduce){
-      .hero-video-media{display:none}
       .hero-video{background:#18211d}
       html{scroll-behavior:auto}
       *,*::before,*::after{transition:none!important;animation:none!important}
@@ -404,6 +403,8 @@
       menuToggle.setAttribute('aria-label', 'Open navigation');
       menuToggle.textContent = 'Menu';
     }));
+    const heroVideo = document.getElementById('heroVideo');
+    if (heroVideo) heroVideo.addEventListener('ended', () => heroVideo.pause());
     document.getElementById('year').textContent = new Date().getFullYear();
     document.getElementById('enquiryForm').addEventListener('submit', event => {
       event.preventDefault();
