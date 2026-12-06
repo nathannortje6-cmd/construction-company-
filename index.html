@@ -23,7 +23,7 @@
     .brand-logo{display:block;width:auto;max-width:190px;height:auto;max-height:54px;object-fit:contain}
     .site-footer .brand-logo{max-height:46px}
     .brand-symbol{width:39px;height:39px;display:grid;place-items:center;background:var(--ink);color:var(--paper-light);font-family:Georgia,serif;font-size:1.45rem;line-height:1}
-    .brand-name{font-size:.79rem;line-height:1.2;font-weight:800;letter-spacing:.13em}
+    .brand-name{font-size:.82rem;line-height:1.25;font-weight:800;letter-spacing:.055em;max-width:190px}
     .brand-name small{display:block;margin-top:5px;font-size:.58rem;letter-spacing:.31em;font-weight:500}
     .nav-right{display:flex;align-items:center;gap:32px}
     .nav-links{display:flex;gap:28px;font-size:.82rem}
@@ -76,7 +76,7 @@
     .service-no{font-family:Georgia,serif;font-size:1.4rem;color:var(--orange);line-height:1.2}
     .service h3{font-size:clamp(1.25rem,2.3vw,2rem);line-height:1.15;letter-spacing:-.04em;margin:0;font-weight:600}
     .service p{max-width:460px;font-size:.88rem;line-height:1.8;color:var(--muted);margin:2px 0 0}
-    .service-mark{font-size:1.5rem;color:var(--orange);text-align:right}
+    .service-action{grid-column:2 / -1;display:inline-flex;align-items:center;gap:12px;width:max-content;margin-top:8px;padding-bottom:5px;border-bottom:1px solid var(--line);font-size:.76rem;font-weight:750;text-decoration:none;color:var(--ink)}.service-action span{color:#658c28;font-size:1rem}.service-action:hover{border-color:var(--ink);color:#658c28}
     .process{background:var(--ink);color:var(--paper-light)}
     .process .section-number{color:#ed9b7f}
     .process-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:9%}
@@ -147,13 +147,26 @@
       .about-body{margin-left:0;grid-template-columns:1fr;gap:22px}.about-note{max-width:260px}
       .principle{grid-template-columns:35px 1fr;gap:12px}.principle p{grid-column:2}
       .services-intro{display:block;margin-bottom:30px}.services-intro p{margin-top:22px}
-      .service{grid-template-columns:36px 1fr 20px;gap:12px;padding:22px 0}.service p{grid-column:2 / 3}.service-mark{grid-column:3;grid-row:1}
+      .service{grid-template-columns:36px 1fr;gap:12px;padding:22px 0}.service p{grid-column:2}.service-action{grid-column:2}
       .process-grid{grid-template-columns:1fr;gap:35px}.process-intro{margin-top:20px}
       .contact-head{grid-template-columns:1fr;gap:22px;margin-bottom:35px}.contact-layout{grid-template-columns:1fr;gap:25px;padding-top:24px}
       .field-row{grid-template-columns:1fr;gap:22px}.form-bottom{align-items:flex-start;flex-direction:column;gap:15px}
       .privacy-inner{grid-template-columns:1fr;gap:15px}.footer-inner{align-items:flex-start;flex-direction:column}.footer-links{flex-wrap:wrap}.footer-nhbrc{gap:16px}.footer-nhbrc-logo{width:82px}
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+    /* Past projects: vertically stacked showcases and an individual photo viewer */
+    .projects-section{background:#e8ebe4}.projects-intro{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:50px}.projects-intro p{max-width:390px;margin:0;color:var(--muted);font-size:.9rem;line-height:1.8}
+    .project-gallery{display:grid;grid-template-columns:1fr;gap:30px}.project-card{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(260px,.88fr);background:#fff;border:1px solid #d7ddd4;box-shadow:0 14px 40px rgba(23,28,25,.06);min-width:0}
+    .project-visual{position:relative;min-width:0;aspect-ratio:16/10;background:#202923;overflow:hidden}.project-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease}.project-slide.is-active{opacity:1}
+    .project-stage{position:absolute;left:16px;top:16px;z-index:2;padding:7px 10px;background:var(--orange);color:#171c19;font-size:.63rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.project-count{position:absolute;right:16px;top:16px;z-index:2;padding:7px 10px;background:rgba(17,23,19,.72);color:#fff;font-size:.68rem;letter-spacing:.08em}
+    .project-info{padding:clamp(22px,3vw,38px);display:flex;flex-direction:column;justify-content:center;min-width:0}.project-info small{font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:#658c28;font-weight:800}.project-info h3{font-size:clamp(1.8rem,3vw,2.8rem);letter-spacing:-.06em;margin:10px 0}.project-info p{margin:0;color:var(--muted);font-size:.86rem;line-height:1.8}
+    .project-controls{display:flex;align-items:center;gap:9px;margin-top:25px}.project-control{width:42px;height:42px;border:1px solid #cbd1c8;background:transparent;color:var(--ink);cursor:pointer;font-size:1.1rem}.project-control:hover{background:var(--ink);color:#fff}.project-dots{display:flex;gap:5px;margin-left:7px;flex-wrap:wrap}.project-dot{width:7px;height:7px;border:0;border-radius:50%;padding:0;background:#c4cbc1;cursor:pointer}.project-dot.is-active{width:20px;border-radius:5px;background:#658c28}
+    .project-open{display:inline-flex;align-items:center;justify-content:space-between;gap:22px;width:max-content;max-width:100%;margin-top:25px;padding:13px 16px;background:#171e1a;color:#fff;text-decoration:none;font-size:.78rem;font-weight:750;border:0;cursor:pointer}.project-open:hover{background:#658c28}.project-hint{margin-top:28px;color:#68716b;font-size:.7rem;letter-spacing:.08em}
+    .project-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(9,14,11,.94)}.project-modal.is-open{display:flex}.project-modal-panel{width:min(1100px,100%);max-height:92vh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:#f2f2ed;color:#171c19}.project-modal-head,.project-modal-foot{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:14px 18px}.project-modal-head h3{margin:0;font-size:1.15rem}.project-modal-close{width:42px;height:42px;border:1px solid #cbd1c8;background:transparent;cursor:pointer;font-size:1.3rem}.project-modal-image-wrap{position:relative;min-height:180px;background:#111713;display:grid;place-items:center;overflow:hidden}.project-modal-image{display:block;max-width:100%;max-height:66vh;width:auto;height:auto;object-fit:contain}.project-modal-foot{font-size:.8rem;color:#555e56}.project-modal-actions{display:flex;gap:8px}.project-modal-actions button{min-width:44px;min-height:42px;border:1px solid #cbd1c8;background:transparent;cursor:pointer}
+    @media(max-width:760px){.projects-intro{display:block}.projects-intro p{margin-top:20px}.project-card{grid-template-columns:1fr}.project-info{padding:22px}.project-modal{padding:10px}.project-modal-panel{max-height:96vh}.project-modal-image{max-height:65vh}}
+    @media(prefers-reduced-motion:reduce){.project-slide{transition:none}}
+
 
     /* Modern construction-led visual system and full-screen time-lapse hero */
     :root{--paper:#f2f2ed;--paper-light:#fff;--ink:#171c19;--muted:#68716b;--line:#d5d9d2;--orange:#c5f36b;--green:#25342d;--max:1360px}
@@ -258,12 +271,13 @@
   <div class="topline" aria-hidden="true"></div>
   <header class="site-header">
     <div class="wrap nav">
-      <a class="brand" href="#home" aria-label="URBAN GREEN Project home">
-        <img class="brand-logo" src="./urban%20green%20no%20back%20ground1.png" alt="Urban Green Projects (Pty) Ltd">
+      <a class="brand" href="#home" aria-label="Urban Green Projects (Pty) Ltd home">
+        <img class="brand-logo" src="./urban%20green%20no%20back%20ground1.png" alt="">
+        <span class="brand-name">Urban Green Projects (Pty) Ltd</span>
       </a>
       <div class="nav-right">
         <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-          <a href="#about">Studio approach</a><a href="#services">What we discuss</a><a href="#process">Process</a><a href="#contact">Enquiries</a>
+          <a href="#about">Studio approach</a><a href="#services">What we discuss</a><a href="#projects">Past projects</a><a href="#process">Process</a><a href="#contact">Enquiries</a>
         </nav>
         <a class="nav-cta" href="#contact">Start a conversation <span aria-hidden="true">↗</span></a>
         <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">Menu</button>
@@ -334,18 +348,30 @@
           <p>These are starting points for an enquiry, not a promise that every type of work is available. Share the details and ask about suitability.</p>
         </div>
         <div class="service-list">
-          <article class="service"><span class="service-no">01</span><h3>Construction<br>and building</h3><p>Describe the site, intended use and scale of the build. The scope can then be discussed against the needs of the project.</p><span class="service-mark" aria-hidden="true">↗</span></article>
-          <article class="service"><span class="service-no">02</span><h3>Renovation<br>and improvement</h3><p>Explain what is changing, what should remain and the result you want the space to achieve.</p><span class="service-mark" aria-hidden="true">↗</span></article>
-          <article class="service"><span class="service-no">03</span><h3>Planning<br>and coordination</h3><p>Talk through priorities, decisions, sequencing and the information needed to assess the work ahead.</p><span class="service-mark" aria-hidden="true">↗</span></article>
+          <article class="service"><span class="service-no">01</span><h3>Construction<br>and building</h3><p>Describe the site, intended use and scale of the build. The scope can then be discussed against the needs of the project.</p><a class="service-action" href="#contact" data-project="Construction or building" aria-label="Enquire about construction and building">Discuss this project <span aria-hidden="true">↗</span></a></article>
+          <article class="service"><span class="service-no">02</span><h3>Renovation<br>and improvement</h3><p>Explain what is changing, what should remain and the result you want the space to achieve.</p><a class="service-action" href="#contact" data-project="Renovation or improvement" aria-label="Enquire about renovation and improvement">Discuss this project <span aria-hidden="true">↗</span></a></article>
+          <article class="service"><span class="service-no">03</span><h3>Planning<br>and coordination</h3><p>Talk through priorities, decisions, sequencing and the information needed to assess the work ahead.</p><a class="service-action" href="#contact" data-project="Planning or coordination" aria-label="Enquire about planning and coordination">Discuss this project <span aria-hidden="true">↗</span></a></article>
         </div>
       </div>
     </section>
+
+    <section class="section projects-section" id="projects"><div class="wrap">
+      <div class="projects-intro"><div><span class="section-number">03 / Selected work</span><h2>Our Past<br><em>Projects.</em></h2></div><p>Explore a selection of our project photographs. Each gallery follows the work from its starting condition through construction to the latest stage shown.</p></div>
+      <div class="project-gallery">
+        <article class="project-card" data-project-gallery data-project-name="Project 01"><div class="project-visual"><img class="project-slide is-active" src="./prjocet%201%20.jpeg" alt="Project 1 photograph" loading="lazy"><img class="project-slide" src="./project%201.1.jpeg" alt="Project 1 photograph" loading="lazy"><span class="project-stage">Project photographs</span><span class="project-count" aria-live="polite">01 / 02</span></div><div class="project-info"><div><small>01 / Project showcase</small><h3>Project 01</h3><p>View photographs from this project and explore the work in more detail.</p></div><div class="project-controls"><button class="project-control" type="button" data-prev aria-label="Previous Project 1 photo">←</button><button class="project-control" type="button" data-next aria-label="Next Project 1 photo">→</button><div class="project-dots"></div></div><button class="project-open" type="button" data-open-project>Explore this project <span>↗</span></button></div></article>
+        <article class="project-card" data-project-gallery data-project-name="Project 02"><div class="project-visual"><img class="project-slide is-active" src="./project%202.1%20durng.jpeg" alt="Project 2 construction in progress" loading="lazy"><img class="project-slide" src="./project%202.2%20curent.jpeg" alt="Project 2 current progress" loading="lazy"><img class="project-slide" src="./project%202.3%20curent.jpeg" alt="Project 2 current progress" loading="lazy"><span class="project-stage">During / Current progress</span><span class="project-count" aria-live="polite">01 / 03</span></div><div class="project-info"><div><small>02 / Project showcase</small><h3>Project 02</h3><p>Browse the available photographs showing this project's construction progress.</p></div><div class="project-controls"><button class="project-control" type="button" data-prev aria-label="Previous Project 2 photo">←</button><button class="project-control" type="button" data-next aria-label="Next Project 2 photo">→</button><div class="project-dots"></div></div><button class="project-open" type="button" data-open-project>Explore this project <span>↗</span></button></div></article>
+        <article class="project-card" data-project-gallery data-project-name="Project 03"><div class="project-visual">
+          <img class="project-slide is-active" src="./prjoject%203.1%20before.jpeg" alt="Project 3 before construction" loading="lazy"><img class="project-slide" src="./project%203.2%20before.jpeg" alt="Project 3 before construction" loading="lazy"><img class="project-slide" src="./project%203.3%20before.jpeg" alt="Project 3 before construction" loading="lazy"><img class="project-slide" src="./project%203.4%20before.jpeg" alt="Project 3 before construction" loading="lazy"><img class="project-slide" src="./project%203.5%20beofre.jpeg" alt="Project 3 before construction" loading="lazy"><img class="project-slide" src="./project%203.6%20during.jpeg" alt="Project 3 during construction" loading="lazy"><img class="project-slide" src="./project%203.7%20during.jpeg" alt="Project 3 during construction" loading="lazy"><img class="project-slide" src="./project%203.8%20during.jpeg" alt="Project 3 during construction" loading="lazy"><img class="project-slide" src="./project%203.9%20during.jpeg" alt="Project 3 during construction" loading="lazy"><img class="project-slide" src="./project%203.10%20end.jpeg" alt="Project 3 latest construction stage" loading="lazy"><img class="project-slide" src="./project%203.11%20end.jpeg" alt="Project 3 latest construction stage" loading="lazy"><img class="project-slide" src="./project%203.12%20end.jpeg" alt="Project 3 latest construction stage" loading="lazy"><img class="project-slide" src="./project%203.13%20end.jpeg" alt="Project 3 latest construction stage" loading="lazy"><img class="project-slide" src="./project%203.14%20end.jpeg" alt="Project 3 latest construction stage" loading="lazy">
+          <span class="project-stage">Before / During / Latest stage</span><span class="project-count" aria-live="polite">01 / 14</span></div><div class="project-info"><div><small>03 / Project showcase</small><h3>Project 03</h3><p>Follow this project from its original condition through construction to the latest stage shown.</p></div><div class="project-controls"><button class="project-control" type="button" data-prev aria-label="Previous Project 3 photo">←</button><button class="project-control" type="button" data-next aria-label="Next Project 3 photo">→</button><div class="project-dots"></div></div><button class="project-open" type="button" data-open-project>Explore this project <span>↗</span></button></div></article>
+      </div><p class="project-hint">EACH PROJECT ROTATES INDEPENDENTLY · OPEN A PROJECT TO BROWSE EVERY PHOTO</p>
+    </div></section>
+    <div class="project-modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle"><div class="project-modal-panel"><div class="project-modal-head"><h3 id="projectModalTitle">Project photographs</h3><button class="project-modal-close" type="button" aria-label="Close project gallery">×</button></div><div class="project-modal-image-wrap"><img class="project-modal-image" id="projectModalImage" alt=""></div><div class="project-modal-foot"><span id="projectModalCount" aria-live="polite"></span><div class="project-modal-actions"><button type="button" id="projectModalPrev" aria-label="Previous photo">←</button><button type="button" id="projectModalNext" aria-label="Next photo">→</button></div></div></div></div>
     <section class="section process" id="process">
       <div class="wrap process-grid">
         <div>
           <span class="section-number">03 / How to begin</span>
           <h2>Start with<br>the <em>details.</em></h2>
-          <p class="process-intro">No invented project gallery or assumed credentials. The next step begins with the real details of your proposed work.</p>
+          
         </div>
         <div class="process-list">
           <div class="process-step"><span>STEP 01</span><div><h3>Share the brief</h3><p>Tell us what you want to do, where the project is and what you want to achieve.</p></div></div>
@@ -364,7 +390,7 @@
           <aside class="contact-side">
             <span class="section-number">A useful first message</span>
             <p>Include the project location, the kind of work you are considering and any important timing or site details.</p>
-            <p class="small-note">The official company enquiry address has not yet been supplied. The email recipient must be confirmed before this form is ready for public use.</p>
+            <p class="small-note">Call Urban Green Projects directly on <a href="tel:+27810541094">081 054 1094</a>, or use the enquiry form to prepare your project brief.</p>
           </aside>
           <form class="contact-form" id="enquiryForm">
             <div class="field-row">
@@ -394,7 +420,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <span class="footer-copy">Copyright © 2026 Urban Green Projects (Pty) Ltd - All Rights Reserved.</span>
-      <nav class="footer-links" aria-label="Footer navigation"><a href="#services">Project types</a><a href="#contact">Enquiries</a><a href="#privacy">Privacy notice</a></nav>
+      <nav class="footer-links" aria-label="Footer navigation"><a href="#services">Project types</a><a href="#projects">Past projects</a><a href="#contact">Enquiries</a><a href="#privacy">Privacy notice</a></nav>
     </div>
       <div class="footer-nhbrc" aria-label="NHBRC registration information">
         <img class="footer-nhbrc-logo" src="./nhbrc%20no%20back%20ground1.png" alt="National Home Builders Registration Council (NHBRC) logo">
@@ -402,6 +428,27 @@
       </div>
   </footer>
   <script>
+
+    const projectModal=document.getElementById('projectModal'), projectModalImage=document.getElementById('projectModalImage'), projectModalTitle=document.getElementById('projectModalTitle'), projectModalCount=document.getElementById('projectModalCount');
+    let modalSlides=[],modalIndex=0,lastProjectTrigger=null;
+    const stageFor=slide=>{const n=slide.getAttribute('src').toLowerCase();if(n.includes('before')||n.includes('beofre'))return 'Before construction';if(n.includes('during')||n.includes('durng'))return 'During construction';if(n.includes('end'))return 'Latest stage';if(n.includes('curent'))return 'Current progress';return 'Project photographs';};
+    function renderModal(){const slide=modalSlides[modalIndex];projectModalImage.src=slide.src;projectModalImage.alt=slide.alt;projectModalCount.textContent=stageFor(slide)+' · Photo '+(modalIndex+1)+' of '+modalSlides.length;}
+    function closeModal(){projectModal.classList.remove('is-open');document.body.style.overflow='';if(lastProjectTrigger)lastProjectTrigger.focus();}
+    function openProject(gallery,trigger){modalSlides=Array.from(gallery.querySelectorAll('.project-slide'));modalIndex=0;lastProjectTrigger=trigger;projectModalTitle.textContent=gallery.dataset.projectName+' — Photo gallery';renderModal();projectModal.classList.add('is-open');document.body.style.overflow='hidden';projectModal.querySelector('.project-modal-close').focus();}
+    document.querySelectorAll('[data-project-gallery]').forEach(gallery=>{
+      const slides=Array.from(gallery.querySelectorAll('.project-slide')),count=gallery.querySelector('.project-count'),stage=gallery.querySelector('.project-stage'),dots=gallery.querySelector('.project-dots');let active=0,timer;
+      slides.forEach((_,i)=>{const dot=document.createElement('button');dot.type='button';dot.className='project-dot'+(i===0?' is-active':'');dot.setAttribute('aria-label','Show photo '+(i+1));dot.addEventListener('click',()=>{show(i);restart();});dots.appendChild(dot);});
+      const dotButtons=Array.from(dots.children);
+      function show(i){active=(i+slides.length)%slides.length;slides.forEach((s,j)=>s.classList.toggle('is-active',j===active));dotButtons.forEach((d,j)=>d.classList.toggle('is-active',j===active));count.textContent=String(active+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');stage.textContent=stageFor(slides[active]);}
+      function restart(){clearInterval(timer);if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>show(active+1),1250);}
+      gallery.querySelector('[data-prev]').addEventListener('click',()=>{show(active-1);restart();});gallery.querySelector('[data-next]').addEventListener('click',()=>{show(active+1);restart();});gallery.querySelector('[data-open-project]').addEventListener('click',e=>{clearInterval(timer);openProject(gallery,e.currentTarget);});
+      gallery.addEventListener('mouseenter',()=>clearInterval(timer));gallery.addEventListener('mouseleave',restart);gallery.addEventListener('focusin',()=>clearInterval(timer));gallery.addEventListener('focusout',e=>{if(!gallery.contains(e.relatedTarget))restart();});show(0);restart();
+    });
+    projectModal.querySelector('.project-modal-close').addEventListener('click',closeModal);
+    document.getElementById('projectModalPrev').addEventListener('click',()=>{modalIndex=(modalIndex+modalSlides.length-1)%modalSlides.length;renderModal();});
+    document.getElementById('projectModalNext').addEventListener('click',()=>{modalIndex=(modalIndex+1)%modalSlides.length;renderModal();});
+    projectModal.addEventListener('click',e=>{if(e.target===projectModal)closeModal();});
+    document.addEventListener('keydown',e=>{if(!projectModal.classList.contains('is-open'))return;if(e.key==='Escape')closeModal();if(e.key==='ArrowLeft'){modalIndex=(modalIndex+modalSlides.length-1)%modalSlides.length;renderModal();}if(e.key==='ArrowRight'){modalIndex=(modalIndex+1)%modalSlides.length;renderModal();}});
     const heroVideo = document.getElementById('heroVideo');
     heroVideo.addEventListener('ended', () => heroVideo.pause());
     const menuToggle = document.getElementById('menuToggle');
@@ -418,6 +465,12 @@
       menuToggle.setAttribute('aria-label', 'Open navigation');
       menuToggle.textContent = 'Menu';
     }));
+    document.querySelectorAll('.service-action').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('type').value = link.dataset.project;
+        document.getElementById('message').focus({ preventScroll: true });
+      });
+    });
     document.getElementById('enquiryForm').addEventListener('submit', event => {
       event.preventDefault();
       const form = new FormData(event.currentTarget);
@@ -429,7 +482,17 @@
         'Project type: ' + form.get('type') + '\n\n' +
         'Project details:\n' + form.get('message')
       );
-      document.getElementById('formStatus').textContent = 'Your email application should open. Add the company’s confirmed recipient, review the draft, and send it yourself.';
+      const emailText = decodeURIComponent(body.replace(/\+/g, '%20'));
+      const enquiryFile = new Blob([emailText], { type: 'text/plain;charset=utf-8' });
+      const fileUrl = URL.createObjectURL(enquiryFile);
+      const downloadLink = document.createElement('a');
+      downloadLink.href = fileUrl;
+      downloadLink.download = 'urban-green-project-enquiry.txt';
+      document.body.appendChild(downloadLink);
+      downloadLink.click();
+      downloadLink.remove();
+      URL.revokeObjectURL(fileUrl);
+      document.getElementById('formStatus').textContent = 'Your enquiry has been downloaded as a text file. Your email app will also open so you can address and send it to Urban Green Projects.';
       window.location.href = 'mailto:?subject=' + subject + '&body=' + body;
     });
   </script>
