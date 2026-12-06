@@ -298,6 +298,111 @@
     .brand-legal i{font-style:normal;font-weight:500;letter-spacing:.16em;opacity:.8}
     @media(max-width:680px){.brand{gap:10px}.brand-name{font-size:1.12rem}.brand-legal{font-size:.43rem;letter-spacing:.22em}.brand-logo{max-width:145px;max-height:45px}}
     .footer-legal-link{font-size:.68rem;opacity:.72;letter-spacing:.02em}
+  
+    /* Clear tap-to-call actions and responsive layouts for phones and tablets */
+    .nav-call{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 14px;border:1px solid var(--orange);background:var(--orange);color:var(--ink);text-decoration:none;font-size:.78rem;font-weight:800;white-space:nowrap;transition:background .2s,transform .2s}
+    .nav-call:hover,.hero-call:hover{background:#d7ff8b;transform:translateY(-2px)}
+    .nav-call span:first-child{font-size:1rem}
+    .hero-call{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:0 16px;border:1px solid rgba(255,255,255,.72);color:#fff;text-decoration:none;font-size:.78rem;font-weight:750;transition:background .2s,transform .2s}
+    .hero-call:hover{color:var(--ink);border-color:var(--orange)}
+    /* The removed decorative number columns should not leave empty grid space. */
+    .section-head{grid-template-columns:1fr}
+    .principle{grid-template-columns:minmax(190px,.75fr) minmax(0,1fr)}
+    .service{grid-template-columns:minmax(220px,.85fr) minmax(0,1fr)}
+    .service-action{grid-column:1/-1}
+    .process-step{grid-template-columns:1fr}
+    @media(max-width:900px){
+      .wrap{width:calc(100% - 40px)}
+      .site-header .nav{position:relative;min-height:76px}
+      .nav-right{display:flex;align-items:center;gap:10px}
+      .nav-links{display:none;position:absolute;top:calc(100% - 1px);left:0;right:0;z-index:30;padding:20px;background:rgba(17,23,19,.98);border:1px solid rgba(255,255,255,.2);flex-direction:column;gap:18px;color:#fff}
+      .nav-links.open{display:flex}
+      .menu-toggle{display:block;min-height:44px}
+      .nav-cta{display:none}
+      .nav-call{min-height:44px;padding:0 12px}
+      .hero-main{grid-template-columns:1fr;gap:30px;padding-bottom:54px}
+      .hero-aside{max-width:520px;margin-left:auto}
+      .about-body{margin-left:0;grid-template-columns:1fr;gap:24px}
+      .about-note{max-width:360px}
+      .principle{grid-template-columns:minmax(180px,.75fr) minmax(0,1fr)}
+      .service{grid-template-columns:minmax(190px,.8fr) minmax(0,1fr);gap:16px}
+      .contact-layout{gap:5%}
+      .footer-inner{align-items:flex-start;flex-direction:column}
+      .footer-links{flex-wrap:wrap}
+    }
+    @media(max-width:680px){
+      .wrap{width:calc(100% - 32px)}
+      .site-header .nav{min-height:72px;gap:8px}
+      .brand{gap:8px;min-width:0}
+      .brand-logo{max-width:118px;max-height:40px}
+      .brand-name{font-size:1rem;letter-spacing:-.04em}
+      .brand-legal{font-size:.38rem;letter-spacing:.17em}
+      .nav-right{gap:7px;flex-shrink:0}
+      .nav-call{min-height:42px;padding:0 9px;font-size:.7rem;gap:6px}
+      .menu-toggle{min-height:42px;padding:0 9px;font-size:.72rem}
+      .nav-links{top:71px;left:0;right:0;padding:18px}
+      .hero-video{height:auto;min-height:760px;min-height:100svh;max-height:none}
+      .hero-content{padding-top:126px;padding-bottom:22px}
+      .hero-meta{top:94px;left:0;right:0;display:flex;flex-wrap:wrap;gap:7px 14px;font-size:.52rem;letter-spacing:.1em}
+      .hero-meta span:last-child{display:none}
+      .hero-main{grid-template-columns:1fr;gap:26px;padding-bottom:38px}
+      .hero-title .overline{font-size:.59rem;line-height:1.6;letter-spacing:.12em;margin-bottom:18px}
+      .hero-title h1{font-size:clamp(3.05rem,14.2vw,5.5rem);line-height:.9;overflow-wrap:normal}
+      .hero-actions{display:flex;align-items:stretch;gap:11px;flex-direction:column;margin-top:25px}
+      .hero-primary,.hero-call{width:100%;min-height:48px;justify-content:space-between;padding:0 15px}
+      .hero-secondary{width:max-content;min-height:42px}
+      .hero-aside{max-width:100%;margin:0;padding:15px 0 0;border-left:0;border-top:1px solid rgba(255,255,255,.4)}
+      .hero-aside p{font-size:.82rem}
+      .hero-foot{align-items:flex-start;flex-wrap:wrap;font-size:.5rem;letter-spacing:.08em}
+      .hero-band{grid-template-columns:1fr}
+      .band-statement{padding:25px 16px 28px}
+      .band-statement p{font-size:clamp(1.55rem,7vw,2.2rem)}
+      .band-side{padding:22px 16px}
+      .section{padding:66px 0}
+      .section-head{grid-template-columns:1fr;margin-bottom:30px}
+      h2{font-size:clamp(2.55rem,12vw,4.4rem)}
+      .principle{grid-template-columns:1fr;gap:7px;padding:17px 0}
+      .principle p{grid-column:1}
+      .services-intro{display:block}
+      .services-intro p{margin-top:18px}
+      .service{grid-template-columns:1fr;gap:9px;padding:22px 0}
+      .service p,.service-action{grid-column:1}
+      .service-action{margin-top:5px}
+      .process-grid{grid-template-columns:1fr;gap:28px}
+      .process-step{grid-template-columns:1fr;padding:19px 0}
+      .contact-head,.contact-layout{grid-template-columns:1fr;gap:23px}
+      .contact{padding:68px 0 78px}
+      .field-row{grid-template-columns:1fr;gap:20px}
+      .field input,.field select,.field textarea{min-height:48px;font-size:16px}
+      .form-bottom{align-items:stretch;flex-direction:column}
+      .submit{width:100%;min-height:50px}
+      .projects-intro{display:block;margin-bottom:30px}
+      .projects-intro p{margin-top:18px}
+      .project-card{grid-template-columns:1fr}
+      .project-visual{aspect-ratio:4/3;min-height:0}
+      .project-info{padding:22px;border-left:0}
+      .project-controls{flex-wrap:wrap;margin-top:20px}
+      .project-open{margin-top:20px}
+      .project-modal{padding:8px}
+      .project-modal-panel{max-height:96svh}
+      .project-modal-image{max-height:62svh}
+      .project-modal-head,.project-modal-foot{padding:10px}
+      .project-modal-foot{flex-wrap:wrap}
+      .privacy-inner{grid-template-columns:1fr;gap:12px}
+      .footer-inner{align-items:flex-start;flex-direction:column;gap:16px}
+      .footer-links{display:flex;flex-wrap:wrap;gap:12px 18px}
+      .footer-nhbrc{align-items:flex-start;gap:12px}
+      .footer-nhbrc-logo{width:76px}
+    }
+    @media(max-width:390px){
+      .brand-logo{max-width:92px}
+      .brand-name{font-size:.88rem}
+      .brand-legal{font-size:.33rem;letter-spacing:.13em}
+      .nav-call{padding:0 7px;font-size:.65rem}
+      .nav-call span:last-child{font-size:0}
+      .nav-call span:last-child:after{content:"Call";font-size:.68rem}
+    }
+
   </style>
 </head>
 <body>
@@ -313,6 +418,7 @@
           <a href="#about">Studio approach</a><a href="#services">What we discuss</a><a href="#projects">Past projects</a><a href="#process">Process</a><a href="#contact">Enquiries</a>
         </nav>
         <a class="nav-cta" href="#contact">Start a conversation <span aria-hidden="true">↗</span></a>
+        <a class="nav-call" href="tel:+27810541094" aria-label="Call Urban Green Projects on 081 054 1094"><span aria-hidden="true">☎</span><span>Call 081 054 1094</span></a>
         <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">Menu</button>
       </div>
     </div>
@@ -331,6 +437,7 @@
             <h1>BUILD WITH<span class="line-two">URBAN GREEN.</span></h1>
             <div class="hero-actions">
               <a class="hero-primary" href="#contact">Start your project <span aria-hidden="true">↗</span></a>
+              <a class="hero-call" href="tel:+27810541094"><span aria-hidden="true">☎</span> Call Urban Green · 081 054 1094</a>
               <a class="hero-secondary" href="#services">Explore what we do <span aria-hidden="true">↓</span></a>
             </div>
           </div>
