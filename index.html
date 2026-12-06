@@ -263,7 +263,7 @@
   </header>
   <main>
     <section class="hero hero-video" id="home">
-      <video class="hero-video-media" id="heroVideo" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+      <video class="hero-video-media" id="heroVideo" autoplay muted playsinline preload="metadata" aria-hidden="true">
         <source src="./construction%20video.mp4" type="video/mp4">
       </video>
       <div class="hero-shade" aria-hidden="true"></div>
@@ -388,6 +388,8 @@
     </div>
   </footer>
   <script>
+    const heroVideo = document.getElementById('heroVideo');
+    heroVideo.addEventListener('ended', () => heroVideo.pause());
     const menuToggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
     menuToggle.addEventListener('click', () => {
