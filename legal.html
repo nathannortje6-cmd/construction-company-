@@ -12,8 +12,15 @@
     body{margin:0;background:#FFFFFF;color:#3B3B3B;font:16px/1.8 Inter,"Segoe UI",Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
     header{background:#3B3B3B;color:#FFFFFF;padding:24px max(6vw,calc((100vw - 1240px)/2));box-shadow:0 8px 28px rgba(59,59,59,.08)}
     header a{display:inline-block;color:#FFFFFF;text-decoration:none;font-weight:750;letter-spacing:.04em}
-    .legal-brand{display:inline-flex;align-items:center}
+    .legal-brand{display:inline-flex;align-items:center;gap:16px}
     .legal-brand img{display:block;width:auto;max-width:190px;height:auto;max-height:54px;object-fit:contain}
+    .legal-brand-name{display:flex;flex-direction:column;gap:3px;white-space:nowrap;font-family:Georgia,"Times New Roman",serif;font-size:1.48rem;line-height:.98;font-weight:500;letter-spacing:-.045em}
+    .legal-brand-wordmark{display:block}
+    .legal-brand-urban,.legal-brand-sub{color:#8DAC0B}
+    .legal-brand-green{color:#FFFFFF}
+    .legal-brand-sub{display:block;margin-top:5px;font-family:Inter,Arial,Helvetica,sans-serif;font-size:.53rem;line-height:1.2;font-weight:700;letter-spacing:.28em;text-transform:uppercase}
+    .legal-brand-sub i{font-style:normal;font-weight:500;letter-spacing:.16em}
+    @media(max-width:600px){.legal-brand{gap:10px}.legal-brand-name{font-size:1.12rem}.legal-brand-sub{font-size:.43rem;letter-spacing:.22em}}
     main{width:min(900px,calc(100% - 48px));margin:68px auto 88px;padding:clamp(28px,5vw,58px);background:#FFFFFF;border:1px solid #FFFFFF;border-radius:8px;box-shadow:0 16px 44px rgba(59,59,59,.06)}
     .eyebrow{color:#3B3B3B;font-size:.72rem;font-weight:750;letter-spacing:.16em;text-transform:uppercase}
     h1{font:500 clamp(2.5rem,6vw,4.6rem)/1.03 Georgia,serif;letter-spacing:-.045em;margin:14px 0 22px;color:#3B3B3B}
@@ -42,7 +49,7 @@
   </style>
 </head>
 <body>
-  <header><a class="legal-brand" href="./index.html" aria-label="Urban Green Projects home"><img src="./urban%20green%20no%20back%20ground1.png" alt="Urban Green Projects (Pty) Ltd"></a></header>
+  <header><a class="legal-brand" href="./index.html" aria-label="Urban Green Projects home"><img src="./urban%20green%20no%20back%20ground1.png" alt=""><span class="legal-brand-name"><span class="legal-brand-wordmark"><span class="legal-brand-urban">Urban</span> <span class="legal-brand-green">Green</span></span><span class="legal-brand-sub">PROJECTS <i>(PTY) LTD</i></span></span></a></header>
   <main>
     <div class="eyebrow">Website information &amp; terms</div>
     <h1>Website, photographs<br>&amp; image-use notice.</h1>
